@@ -127,3 +127,54 @@ Earlier v0.25 measurements (hardware-dependent) showed:
 2. `std::list` often sorted fastest due to node relinking in `list::sort()`.
 3. `std::vector` was frequently strong in splitting due to contiguous storage.
 4. Differences between containers were small on smaller datasets and more visible on million-scale datasets.
+
+The program also supports sorting by either name or surname using `std::sort` and a natural-order comparator, so `Vardas10` sorts after `Vardas9`.
+
+## SD1 Graphical Interface (version 1.0)
+
+The Windows GUI is implemented in `gui.cpp` and uses native Windows controls:
+
+- **File > Open input file && choose result file** opens the input text file and lets you choose where to save the calculated results.
+- **File > Save result file** saves the most recently calculated results.
+- **File > Exit** closes the application.
+- **Help > About SD1** displays the program and creator information.
+
+The displayed and saved table contains both average-based and median-based final grades.
+
+### Build the GUI
+
+Run:
+
+```cmd
+build-gui.bat
+```
+
+The executable is created at:
+
+```text
+build\SD1-Student-Grades.exe
+```
+
+### Build the installer
+
+Install Inno Setup, then run:
+
+```cmd
+build-installer.bat
+```
+
+This rebuilds the GUI and compiles `installer.iss`.
+
+The installer is written to:
+
+```text
+installer\SD1-Student-Grades-Setup-1.0.exe
+```
+
+It installs the application under:
+
+```text
+C:\Program Files\VVK\Nassim_Kachkach
+```
+
+Creator metadata: **Nassim Kachkach** — **VVK**.
